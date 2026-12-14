@@ -1,4 +1,4 @@
-# 🖱️ STM32 Smart Air Mouse & Spatial Controller
+# STM32 Smart Air Mouse & Spatial Controller
 
 A wired/wireless spatial controller (gyroscopic air mouse) implemented in **pure C** on an **ARM Cortex-M4 (STM32F411)** microcontroller. Designed to eliminate ergonomic and precision flaws of traditional air mice in desktop computing environments.
 
@@ -6,7 +6,7 @@ Developed as an interdisciplinary project bridging Product Design (**Design Labo
 
 ---
 
-## 📌 Project Overview & Problem Statement
+## Project Overview & Problem Statement
 
 Traditional in-air mice suffer from a major ergonomic defect known as **Click-Jitter**: the physical force applied to press a button inadvertently tilts the hand, causing the cursor to slip away from small desktop GUI targets (such as window close buttons or checkboxes).
 
@@ -18,7 +18,7 @@ This project modernizes the air mouse concept by introducing:
 
 ---
 
-## 🚀 Key Features
+## Key Features
 
 - **6-Axis Motion Tracking:** Reads angular velocity and acceleration from the **Bosch GY-BMI160** sensor via I2C at 100 Hz.
 - **Native USB HID Emulation:** Uses the STM32 on-chip Full-Speed USB controller to emulate a hardware mouse. Plug & Play on Windows, macOS, and Linux (no drivers required).
@@ -29,7 +29,7 @@ This project modernizes the air mouse concept by introducing:
 
 ---
 
-## 🛠️ Hardware Specification (Bill of Materials)
+## Hardware Specification (Bill of Materials)
 
 | Component | Model / Spec | Role |
 | :--- | :--- | :--- |
@@ -43,7 +43,7 @@ This project modernizes the air mouse concept by introducing:
 
 ---
 
-## 🔌 Hardware Pinout & Wiring (Matches KiCAD Schematic)
+## Hardware Pinout & Wiring (Matches KiCAD Schematic)
 
 | Peripheral | Sensor / Module Pin | STM32 Pin | Function / Configuration |
 | :--- | :--- | :--- | :--- |
@@ -63,10 +63,35 @@ This project modernizes the air mouse concept by introducing:
 
 ---
 
-## 🧩 System Architecture
+## System Architecture
 
 ```mermaid
 graph LR
     A["Sensors & Inputs<br/>• GY-BMI160 (IMU)<br/>• 3x Tact Switches (RC)"] -->|I2C / EXTI| B["STM32F411 (Pure C)<br/>• Anti-Jitter Lock (120ms)<br/>• Deadzone & Scaling"]
     B -->|USB OTG FS HID| C["Host PC (Wired)"]
     B -->|USART1 -> HM-10| D["Host PC (Wireless BLE)"]
+```
+## Software Architecture
+
+- **Language:** Pure C (C99 standard)
+- **IDE / Toolchain:** STM32CubeIDE & GNU Arm Embedded Toolchain
+- **Hardware Abstraction:** STM32Cube HAL / CMSIS
+- **USB Stack:** STM32 USB Device Middleware (Class: Human Interface Device / HID Mouse)
+
+---
+
+## Milestones & Roadmap
+
+- [x] **Stage I:** Project scope definition, competitor benchmark, SMART requirements & TM2/Design Lab split.
+- [x] **Stage II (Hardware Selection):** Finalized BOM (`STM32F411`, `GY-BMI160`, `HM-10`, `TP4056`, `MT3608`, `Li-Po 2000mAh`).
+- [x] **Stage II (Architecture & Schematics):** Block diagram, DFD Level 1, 100 Hz Flowchart, and complete **KiCAD** electrical schematic.
+- [x] **Stage III (Initial Bring-up):** Breadboard assembly and working STM32CubeIDE USB HID Mouse cursor prototype.
+- [ ] **Stage III (Core Firmware):** Full `GY-BMI160` gyroscope driver, `TIM2` 100 Hz sampling, 120 ms Anti-Jitter Lock, Clutch/Scroll, and `HM-10` UART bridge.
+- [ ] **Stage III (Enclosure):** CAD modeling & 3D printing of the ergonomic handheld chassis + final battery integration.
+- [ ] **Stage IV (Validation & Delivery):** Click-precision testing (120 ms lock), multi-OS validation, and final project report.
+
+---
+
+## Authors
+- **Przemysław Jasiński** – Hardware selection, KiCAD schematics, IMU driver & prototyping
+- **Bartłomiej Ślusarz** – System architecture, USB HID / BLE stack, CAD enclosure & core algorithms
